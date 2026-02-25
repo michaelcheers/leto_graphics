@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Free Quote — Leto Graphics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0b0c0e;
+  --dark:#111318;
+  --white:#fff;
+  --off:#f4f6fb;
+  --pale:#edf1f9;
+  --stone:#c8cdd8;
+  --muted:#6b7280;
+  --blue:#1d4ed8;
+  --blue-lt:#3b82f6;
+  --blue-dk:#1e40af;
+  --blue-pale:#eff6ff;
+  --blue-mid:#dbeafe;
+  --r:8px;
+  --r-lg:16px;
+  --r-xl:24px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;color:var(--ink);background:var(--off);-webkit-font-smoothing:antialiased;min-height:100vh;}
+
+/* NAV */
+.qnav{background:var(--ink);padding:16px 52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.qnav-logo img{height:38px;}
+.qnav-back{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.45);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:color .2s;}
+.qnav-back:hover{color:white;}
+.qnav-phone{display:flex;align-items:center;gap:8px;color:var(--blue-lt);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.5px;text-decoration:none;transition:opacity .2s;}
+.qnav-phone:hover{opacity:.7;}
+
+/* PAGE */
+.qpage{display:grid;grid-template-columns:1fr 440px;min-height:calc(100vh - 70px);}
+
+/* LEFT */
+.qleft{background:var(--dark);padding:64px 64px;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+/* Decorative circles */
+.qleft::before{content:'';position:absolute;top:-120px;right:-120px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.14) 0%,transparent 70%);pointer-events:none;}
+.qleft::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.08) 0%,transparent 70%);pointer-events:none;}
+.ql-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-lt);margin-bottom:20px;}
+.ql-eyebrow::before{content:'';display:block;width:20px;height:2px;background:var(--blue-lt);}
+.qleft h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,76px);color:white;line-height:.92;letter-spacing:.02em;margin-bottom:16px;position:relative;z-index:1;}
+.qleft h1 span{color:var(--blue-lt);}
+.qleft-sub{font-size:15px;color:rgba(255,255,255,.4);line-height:1.85;max-width:380px;margin-bottom:48px;position:relative;z-index:1;}
+
+/* Trust points */
+.tpts{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1;}
+.tpt{display:flex;align-items:flex-start;gap:14px;}
+.tpt-ico{width:40px;height:40px;border-radius:10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tpt-ico svg{color:var(--blue-lt);width:17px;height:17px;}
+.tpt-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.3px;color:white;margin-bottom:2px;}
+.tpt-p{font-size:13px;color:rgba(255,255,255,.35);line-height:1.6;}
+
+/* Social proof */
+.sp{margin-top:auto;padding-top:44px;border-top:1px solid rgba(255,255,255,.06);position:relative;z-index:1;}
+.sp-row{display:flex;align-items:center;gap:14px;}
+.sp-avs{display:flex;}
+.sp-av{width:34px;height:34px;border-radius:50%;border:2px solid var(--dark);object-fit:cover;}
+.sp-av+.sp-av{margin-left:-9px;}
+.sp-txt{font-size:13px;color:rgba(255,255,255,.4);}
+.sp-txt strong{color:rgba(255,255,255,.75);}
+
+/* RIGHT — form */
+.qright{background:var(--off);display:flex;flex-direction:column;justify-content:center;padding:44px 48px;overflow-y:auto;}
+
+/* Progress */
+.prog-wrap{margin-bottom:36px;}
+.prog-labels{display:flex;justify-content:space-between;margin-bottom:10px;}
+.pl{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--stone);transition:color .3s;}
+.pl.active{color:var(--ink);}
+.pl.done{color:var(--blue);}
+.prog-bar{height:4px;background:var(--stone);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-lt));border-radius:2px;transition:width .5s cubic-bezier(.16,1,.3,1);}
+.prog-info{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.pc{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted);}
+.pstep{font-size:11px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;color:var(--blue);}
+
+/* Summary chips */
+.sum-bar{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:white;border:1px solid var(--blue-mid);border-radius:var(--r);padding:12px 16px;margin-bottom:24px;}
+.sum-bar.show{display:flex;}
+.sum-chip{background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:4px;padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.5px;color:var(--blue-dk);}
+
+/* Panels */
+.fp{display:none;animation:sIn .4s cubic-bezier(.16,1,.3,1);}
+.fp.active{display:block;}
+.fp.back{animation:sBk .4s cubic-bezier(.16,1,.3,1);}
+@keyframes sIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+@keyframes sBk{from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:translateX(0);}}
+
+.fq{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3.5vw,36px);color:var(--ink);line-height:.95;letter-spacing:.02em;margin-bottom:6px;}
+.fhint{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+
+/* Type cards */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tc{border:2px solid var(--stone);border-radius:var(--r-lg);padding:22px 18px;cursor:pointer;transition:all .25s;background:white;position:relative;}
+.tc:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(29,78,216,.08);}
+.tc.sel{border-color:var(--blue);background:var(--blue);}
+.tc-ico{width:48px;height:48px;border-radius:10px;background:var(--pale);display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:background .25s;}
+.tc.sel .tc-ico{background:rgba(255,255,255,.15);}
+.tc-ico svg{width:22px;height:22px;stroke:var(--ink);transition:stroke .25s;}
+.tc.sel .tc-ico svg{stroke:white;}
+.tc h4{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--ink);position:relative;transition:color .25s;letter-spacing:.03em;}
+.tc.sel h4{color:white;}
+.tc p{font-size:12px;color:var(--muted);line-height:1.55;position:relative;transition:color .25s;margin-top:4px;}
+.tc.sel p{color:rgba(255,255,255,.5);}
+.tc-chk{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.5);transition:all .25s;}
+.tc.sel .tc-chk{opacity:1;transform:scale(1);}
+.tc-chk svg{stroke:var(--blue);}
+
+/* Sub list */
+.sl{display:flex;flex-direction:column;gap:8px;}
+.sl-item{display:flex;align-items:center;gap:12px;border:2px solid var(--stone);border-radius:var(--r);padding:13px 16px;cursor:pointer;transition:all .2s;background:white;}
+.sl-item:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(29,78,216,.06);}
+.sl-item.sel{border-color:var(--blue);background:var(--blue-pale);}
+.sl-emo{width:38px;height:38px;border-radius:8px;background:var(--pale);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.sl-item.sel .sl-emo{background:var(--blue-mid);}
+.sl-h{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.3px;color:var(--ink);}
+.sl-p{font-size:12px;color:var(--muted);margin-top:1px;}
+.sl-arr{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;opacity:0;transition:all .2s;flex-shrink:0;}
+.sl-item:hover .sl-arr,.sl-item.sel .sl-arr{opacity:1;}
+.sl-arr svg{stroke:white;}
+
+/* Size */
+.sz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sc{border:2px solid var(--stone);border-radius:var(--r);padding:18px 14px;text-align:center;cursor:pointer;transition:all .2s;background:white;}
+.sc:hover{border-color:var(--blue);}
+.sc.sel{border-color:var(--blue);background:var(--blue);}
+.sc-n{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.03em;color:var(--ink);margin-bottom:3px;transition:color .2s;}
+.sc.sel .sc-n{color:white;}
+.sc-d{font-size:11px;color:var(--muted);line-height:1.4;transition:color .2s;}
+.sc.sel .sc-d{color:rgba(255,255,255,.5);}
+.sc-wide{grid-column:span 2;}
+
+/* Contact */
+.cf{display:flex;flex-direction:column;gap:12px;}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.flbl{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.finp{width:100%;padding:12px 14px;border:2px solid var(--stone);border-radius:var(--r);font-family:'Barlow',sans-serif;font-size:14px;color:var(--ink);background:white;transition:border-color .2s,box-shadow .2s;}
+.finp::placeholder{color:var(--stone);}
+.finp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.08);}
+.finp.err{border-color:#ef4444;}
+textarea.finp{resize:vertical;min-height:76px;}
+
+/* Nav buttons */
+.fnav{display:flex;align-items:center;justify-content:space-between;margin-top:24px;}
+.btn-bk{background:transparent;color:var(--muted);border:2px solid var(--stone);padding:11px 20px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px;}
+.btn-bk:hover{border-color:var(--blue);color:var(--blue);}
+.btn-sub{background:var(--blue);color:white;border:none;padding:14px 28px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:9px;}
+.btn-sub:hover{background:var(--blue-dk);transform:translateY(-2px);box-shadow:0 6px 20px rgba(29,78,216,.4);}
+
+/* Success */
+.suc{text-align:center;padding:36px 0;}
+.suc-ring{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-lt));display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 8px 32px rgba(29,78,216,.35);}
+.suc h2{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:.03em;margin-bottom:12px;}
+.suc p{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:24px;}
+.suc a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:2px;}
+
+@media(max-width:960px){
+  .qpage{grid-template-columns:1fr;}
+  .qleft{padding:48px 36px;order:2;}
+  .qright{padding:36px 28px;order:1;}
+  .sp{display:none;}
+  .qleft::before,.qleft::after{display:none;}
+}
+@media(max-width:480px){
+  .qnav{padding:13px 18px;}
+  .qright{padding:28px 18px;}
+  .qleft{padding:40px 20px;}
+  .type-grid{grid-template-columns:1fr;}
+  .f2{grid-template-columns:1fr;}
+  .sz-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="qnav">
+  <a href="index.html" class="qnav-logo"><img src="https://letographics.com/wp-content/uploads/2025/04/unnamed-file.png" alt="Leto Graphics"></a>
+  <a href="index.html" class="qnav-back"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to Site</a>
+  <a href="tel:6315815290" class="qnav-phone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.99 1.18 2 2 0 013 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.09a16 16 0 006 6l.62-.62a2 2 0 012.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>(631) 581-5290</a>
+</nav>
+
+<div class="qpage">
+  <!-- LEFT TRUST SIDEBAR -->
+  <div class="qleft">
+    <div class="ql-eyebrow">Free Estimate</div>
+    <h1>GET YOUR<br><span>FREE QUOTE</span></h1>
+    <p class="qleft-sub">Tell us about your project and we'll send a detailed, itemized estimate within 24 hours — no commitment, no pressure.</p>
+    <div class="tpts">
+      <div class="tpt">
+        <div class="tpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div><div class="tpt-h">24-Hour Response</div><div class="tpt-p">Detailed, itemized quotes delivered always within one business day.</div></div>
+      </div>
+      <div class="tpt">
+        <div class="tpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="tpt-h">3M & Avery Materials Only</div><div class="tpt-p">We never compromise on materials. Premium vinyl with up to a 5-year warranty.</div></div>
+      </div>
+      <div class="tpt">
+        <div class="tpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><div class="tpt-h">Zero Obligation</div><div class="tpt-p">Your quote is 100% free. No sales pressure, no commitment required.</div></div>
+      </div>
+      <div class="tpt">
+        <div class="tpt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+        <div><div class="tpt-h">On-Site Installation</div><div class="tpt-p">Our certified team comes to you. Clean install, usually done in one day.</div></div>
+      </div>
+    </div>
+    <div class="sp">
+      <div class="sp-row">
+        <div class="sp-avs">
+          <img class="sp-av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=72&h=72&fit=crop&crop=face&q=80" alt="">
+          <img class="sp-av" src="https://images.unsplash.com/photo-1494790108755-2616b612b865?w=72&h=72&fit=crop&crop=face&q=80" alt="">
+          <img class="sp-av" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=72&h=72&fit=crop&crop=face&q=80" alt="">
+        </div>
+        <div class="sp-txt"><strong>40+ businesses</strong> quoted this month</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="qright">
+    <!-- Progress -->
+    <div class="prog-wrap" id="progWrap">
+      <div class="prog-labels">
+        <span class="pl active" id="pl1">Service</span>
+        <span class="pl" id="pl2">Type</span>
+        <span class="pl" id="pl3">Size</span>
+        <span class="pl" id="pl4">Contact</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="pFill" style="width:25%"></div></div>
+      <div class="prog-info">
+        <span class="pc" id="pCount">Step 1 of 4</span>
+        <span class="pstep" id="pLabel">What are you wrapping?</span>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="sum-bar" id="sumBar"></div>
+
+    <!-- Step 1 -->
+    <div class="fp active" id="p1">
+      <div class="fq">WHAT DO YOU WANT TO WRAP?</div>
+      <div class="fhint">Select one — we'll tailor everything from here.</div>
+      <div class="type-grid">
+        <div class="tc" id="tc-w" onclick="selSvc('windows')">
+          <div class="tc-chk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg></div>
+          <h4>WINDOWS</h4>
+          <p>Frosted, printed, or decorative film for storefronts and offices</p>
+        </div>
+        <div class="tc" id="tc-wl" onclick="selSvc('walls')">
+          <div class="tc-chk"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 20V14l4-3 4 5v4"/><circle cx="16" cy="9" r="2"/></svg></div>
+          <h4>WALLS</h4>
+          <p>Murals, wall wraps, and branded graphics for any interior space</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="fp" id="p2">
+      <div class="fq" id="p2q">WHAT TYPE?</div>
+      <div class="fhint">Choose the option that best fits your vision</div>
+      <div class="sl" id="subList"></div>
+      <div class="fnav"><button class="btn-bk" onclick="goStep(1,'back')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back</button></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="fp" id="p3">
+      <div class="fq">HOW BIG IS THE PROJECT?</div>
+      <div class="fhint">A rough estimate is fine — we'll confirm dimensions during the consultation.</div>
+      <div class="sz-grid">
+        <div class="sc" onclick="selSz(this,'small')"><div class="sc-n">SMALL</div><div class="sc-d">Single window or accent wall</div></div>
+        <div class="sc" onclick="selSz(this,'medium')"><div class="sc-n">MEDIUM</div><div class="sc-d">Several windows or partial wall</div></div>
+        <div class="sc" onclick="selSz(this,'large')"><div class="sc-n">LARGE</div><div class="sc-d">Full storefront or feature wall</div></div>
+        <div class="sc" onclick="selSz(this,'xl')"><div class="sc-n">EXTRA LARGE</div><div class="sc-d">Multi-location or full building</div></div>
+        <div class="sc sc-wide" onclick="selSz(this,'unsure')"><div class="sc-n">NOT SURE YET</div><div class="sc-d">We'll help figure out the scope together</div></div>
+      </div>
+      <div class="fnav"><button class="btn-bk" onclick="goStep(2,'back')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back</button></div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="fp" id="p4">
+      <div class="fq">ALMOST DONE.</div>
+      <div class="fhint">We'll send your quote within 24 hours. No spam, no uninvited calls.</div>
+      <div class="cf">
+        <div class="f2">
+          <div><label class="flbl">First Name *</label><input class="finp" type="text" id="fFN" placeholder="James"></div>
+          <div><label class="flbl">Last Name *</label><input class="finp" type="text" id="fLN" placeholder="Rivera"></div>
+        </div>
+        <div><label class="flbl">Business / Company</label><input class="finp" type="text" id="fBiz" placeholder="Acme Restaurant Group"></div>
+        <div class="f2">
+          <div><label class="flbl">Email Address *</label><input class="finp" type="email" id="fEmail" placeholder="you@email.com"></div>
+          <div><label class="flbl">Phone Number *</label><input class="finp" type="tel" id="fPhone" placeholder="(631) 555-0100"></div>
+        </div>
+        <div><label class="flbl">Project Address / Location</label><input class="finp" type="text" id="fAddr" placeholder="123 Main St, Smithtown, NY"></div>
+        <div><label class="flbl">Project Notes (optional)</label><textarea class="finp" id="fNotes" placeholder="Describe your space, share inspiration, mention a timeline..."></textarea></div>
+      </div>
+      <div class="fnav">
+        <button class="btn-bk" onclick="goStep(3,'back')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back</button>
+        <button class="btn-sub" onclick="submitForm()">Send My Quote Request <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div class="fp" id="pSuc">
+      <div class="suc">
+        <div class="suc-ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h2>QUOTE REQUEST SENT!</h2>
+        <p>We've received your project details and will have a detailed, itemized quote to you within <strong>24 hours</strong>.<br><br>Questions? Call us directly:<br><a href="tel:6315815290" style="color:var(--blue);text-decoration:none;font-weight:600;">(631) 581-5290</a></p>
+        <a href="index.html">← Back to Leto Graphics</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const wSubs=[
+  {v:'frosted',e:'🔲',h:'Frosted / Privacy Film',p:'Elegant frosted glass effect for privacy and aesthetics'},
+  {v:'printed',e:'🎨',h:'Printed Window Graphics',p:'Full-color logos, branding, and custom designs'},
+  {v:'perforated',e:'👁',h:'Perforated / One-Way Vision',p:'Graphics from outside, see-through from inside'},
+  {v:'decorative',e:'✦',h:'Decorative Film',p:'Patterns, textures, stained-glass effects and accents'},
+];
+const wlSubs=[
+  {v:'mural',e:'🖼',h:'Custom Mural',p:'Large-scale artwork, photography, or original illustration'},
+  {v:'branding',e:'🏢',h:'Office Branding',p:'Logo walls, branded environments, and custom signage'},
+  {v:'retail',e:'🛍',h:'Retail Graphics',p:'Product displays and in-store visual merchandising'},
+  {v:'textured',e:'▦',h:'Textured / Specialty',p:'Brick, wood, concrete, and custom textured vinyl'},
+];
+let fd={service:null,subType:null,size:null};
+let step=1;
+const smeta=[
+  {lbl:'What are you wrapping?',pct:25},
+  {lbl:'What type of project?',pct:50},
+  {lbl:'How big is it?',pct:75},
+  {lbl:'Almost done!',pct:95},
+];
+function updProg(s){
+  const ls=document.querySelectorAll('.pl');
+  ls.forEach((l,i)=>{l.classList.remove('active','done');if(i+1===s)l.classList.add('active');else if(i+1<s)l.classList.add('done');});
+  const m=smeta[s-1];
+  document.getElementById('pFill').style.width=m.pct+'%';
+  document.getElementById('pCount').textContent=`Step ${s} of 4`;
+  document.getElementById('pLabel').textContent=m.lbl;
+}
+function updSum(){
+  const bar=document.getElementById('sumBar');
+  const chips=[fd.service,fd.subType,fd.size].filter(Boolean);
+  if(chips.length&&step>1){bar.classList.add('show');bar.innerHTML=chips.map(c=>`<div class="sum-chip">${c.replace(/-/g,' ')}</div>`).join('');}
+  else{bar.classList.remove('show');}
+}
+function goStep(n,dir='forward'){
+  step=n;
+  document.querySelectorAll('.fp').forEach(p=>p.classList.remove('active','back'));
+  const panel=document.getElementById('p'+n);
+  if(panel){panel.classList.add('active');if(dir==='back')panel.classList.add('back');}
+  updProg(n);updSum();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function selSvc(type){
+  fd.service=type;fd.subType=null;fd.size=null;
+  document.getElementById('tc-w').classList.toggle('sel',type==='windows');
+  document.getElementById('tc-wl').classList.toggle('sel',type==='walls');
+  const subs=type==='windows'?wSubs:wlSubs;
+  document.getElementById('p2q').textContent=type==='windows'?'WHAT TYPE OF WINDOW?':'WHAT TYPE OF WALL PROJECT?';
+  document.getElementById('subList').innerHTML=subs.map(s=>`
+    <div class="sl-item" onclick="selSub(this,'${s.v}')">
+      <div class="sl-emo">${s.e}</div>
+      <div><div class="sl-h">${s.h}</div><div class="sl-p">${s.p}</div></div>
+      <div class="sl-arr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>`).join('');
+  setTimeout(()=>goStep(2),200);
+}
+function selSub(el,val){
+  document.querySelectorAll('.sl-item').forEach(i=>i.classList.remove('sel'));
+  el.classList.add('sel');fd.subType=val;
+  setTimeout(()=>goStep(3),200);
+}
+function selSz(el,val){
+  document.querySelectorAll('.sc').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');fd.size=val;
+  setTimeout(()=>goStep(4),200);
+}
+function submitForm(){
+  const fn=document.getElementById('fFN'),ln=document.getElementById('fLN'),em=document.getElementById('fEmail'),ph=document.getElementById('fPhone');
+  let ok=true;
+  [fn,ln,em,ph].forEach(f=>{f.classList.remove('err');if(!f.value.trim()){f.classList.add('err');ok=false;}});
+  if(!ok){document.querySelector('.err').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  document.getElementById('progWrap').style.display='none';
+  document.getElementById('sumBar').style.display='none';
+  document.querySelectorAll('.fp').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pSuc').classList.add('active');
+}
+</script>
+</body>
+</html>
